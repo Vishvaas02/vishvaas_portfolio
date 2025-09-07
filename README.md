@@ -108,7 +108,7 @@ I'm a **Quality Engineering & Automation Specialist** with a Master's degree in 
 3. **AI-Powered Content Generation Platform** - Automated social media content
 4. **Streamlining Splitwise UI/UX Transformation** - User experience redesign
 
-## 📧 Contact
+## Contact
 
 - **Email:** [vishvaasgv@gmail.com](mailto:vishvaasgv@gmail.com)
 - **LinkedIn:** [linkedin.com/in/vishvaasv](https://www.linkedin.com/in/vishvaasv/)
