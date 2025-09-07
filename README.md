@@ -1,76 +1,141 @@
 # Vishvaas Vasudeva Rao - Portfolio
 
-A modern, responsive portfolio website built with Next.js, React, Tailwind CSS, and Framer Motion.
+A modern, responsive portfolio website showcasing my expertise in Quality Engineering, Test Automation, and Software Development.
 
-## Features
+## 🚀 Live Demo
 
-- 🎨 Modern and clean design
-- 🌓 Dark mode support
-- 📱 Fully responsive
-- ⚡ Fast and optimized performance
-- 🎭 Smooth animations with Framer Motion
-- 🎯 SEO optimized
-- ♿ Accessibility focused
+[View Live Portfolio](https://vishvaas-portfolio.netlify.app) *(Deploy link will be available after Netlify setup)*
 
-## Tech Stack
+## 🛠️ Tech Stack
 
-- **Framework:** Next.js 14 (React)
-- **Styling:** Tailwind CSS
-- **Components:** shadcn/ui
-- **Animations:** Framer Motion
-- **Theme:** next-themes
-- **Deployment:** Vercel
+- **Framework:** [Next.js 14](https://nextjs.org/) - React framework with App Router
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) - Production-ready motion library
+- **Icons:** [Lucide React](https://lucide.dev/) - Beautiful & consistent icon toolkit
+- **UI Components:** [Radix UI](https://www.radix-ui.com/) - Low-level UI primitives
+- **Theme:** [next-themes](https://github.com/pacocoursey/next-themes) - Dark/light mode support
+- **Language:** TypeScript for type safety
+- **Deployment:** Netlify with CI/CD
 
-## Getting Started
+## ✨ Features
 
-1. Clone the repository:
+- 🌙 **Dark/Light Mode** - Toggle between themes
+- 📱 **Fully Responsive** - Optimized for all device sizes
+- ⚡ **Fast Performance** - Static site generation with Next.js
+- 🎨 **Smooth Animations** - Framer Motion powered transitions
+- 📧 **Contact Form** - Netlify Forms integration
+- 🔍 **SEO Optimized** - Meta tags and structured data
+- ♿ **Accessible** - WCAG compliant design
+
+## 📁 Project Structure
+
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── contact/           # Contact page
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Homepage
+├── components/
+│   ├── sections/          # Page sections
+│   │   ├── about.tsx      # About section
+│   │   ├── contact.tsx    # Contact section
+│   │   ├── experience.tsx # Experience section
+│   │   ├── projects.tsx   # Projects section
+│   │   └── skills.tsx     # Skills section
+│   └── ui/                # Reusable UI components
+│       ├── mobile-menu.tsx
+│       ├── navigation.tsx
+│       └── theme-toggle.tsx
+└── lib/                   # Utility functions
+```
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-username/portfolio.git
-   cd portfolio
+   git clone https://github.com/Vishvaas02/vishvaas_portfolio.git
+   cd vishvaas_portfolio
    ```
 
-2. Install dependencies:
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. Run the development server:
+3. **Run the development server**
    ```bash
    npm run dev
    ```
 
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+4. **Open your browser**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-## Project Structure
+### Available Scripts
 
-```
-portfolio/
-├── src/
-│   ├── app/              # Next.js app directory
-│   ├── components/       # React components
-│   │   ├── sections/    # Page sections
-│   │   └── ui/          # UI components
-│   └── styles/          # Global styles
-├── public/              # Static assets
-└── package.json         # Project dependencies
-```
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Deployment
+## 🎯 About Me
 
-The easiest way to deploy this portfolio is using [Vercel](https://vercel.com):
+I'm a **Quality Engineering & Automation Specialist** with a Master's degree in Engineering from San Jose State University. My expertise spans:
 
-1. Push your code to a GitHub repository
-2. Import your project into Vercel
-3. Vercel will detect it's a Next.js app and set up the build configuration
-4. Your site will be deployed to a global CDN
+- **Test Automation** - Selenium, Playwright, Appium, PyTest
+- **CI/CD & DevOps** - Jenkins, GitHub Actions, Docker, Azure DevOps
+- **Programming** - Python, JavaScript, Java, C/C++
+- **Frontend Development** - React, Next.js, Tailwind CSS
+- **AI & Machine Learning** - OpenAI API, LangChain, XGBoost
 
-## Customization
+## 💼 Professional Experience
 
-1. Update the content in the components under `src/components/sections/`
-2. Modify the theme colors in `tailwind.config.js`
-3. Add your own projects and experiences
-4. Customize the animations using Framer Motion
+- **SDET** at Radian Group (Jun 2025 - Present)
+- **Quality Engineering Intern** at Affinity Solutions (Jun 2024 - Aug 2024)
+- **Software QA Engineer** at Cognizant (Mar 2021 - Aug 2023)
 
-## License
+## 🏆 Featured Projects
 
-This project is open source and available under the MIT License. 
+1. **Multi-Agent LLM for Reducing Unsheltered Homelessness** - ACMLC 2025
+2. **Restaurant Recommender Android App** - Location-based recommendations
+3. **AI-Powered Content Generation Platform** - Automated social media content
+4. **Streamlining Splitwise UI/UX Transformation** - User experience redesign
+
+## 📧 Contact
+
+- **Email:** [vishvaasgv@gmail.com](mailto:vishvaasgv@gmail.com)
+- **LinkedIn:** [linkedin.com/in/vishvaasv](https://www.linkedin.com/in/vishvaasv/)
+- **GitHub:** [github.com/Vishvaas02](https://github.com/Vishvaas02)
+
+## 🔧 Customization
+
+To customize this portfolio for your own use:
+
+1. **Update personal information** in the component files
+2. **Modify the color scheme** in `tailwind.config.js`
+3. **Add your own projects** in `src/components/sections/projects.tsx`
+4. **Update skills** in `src/components/sections/skills.tsx`
+5. **Configure contact form** in Netlify dashboard
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- Design inspiration from modern portfolio websites
+- Icons by [Lucide](https://lucide.dev/)
+- UI components by [Radix UI](https://www.radix-ui.com/)
+
+---
+
+⭐ **Star this repository** if you found it helpful!
+
+**Built with ❤️ by Vishvaas Vasudeva Rao**
