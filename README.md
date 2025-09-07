@@ -2,11 +2,11 @@
 
 A modern, responsive portfolio website showcasing my expertise in Quality Engineering, Test Automation, and Software Development.
 
-## 🚀 Live Demo
+## Live Demo
 
-[View Live Portfolio](https://vishvaas-portfolio.netlify.app) *(Deploy link will be available after Netlify setup)*
+[View Live Portfolio](https://vishvaas-portfolio.netlify.app) 
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Framework:** [Next.js 14](https://nextjs.org/) - React framework with App Router
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) - Utility-first CSS framework
@@ -17,17 +17,17 @@ A modern, responsive portfolio website showcasing my expertise in Quality Engine
 - **Language:** TypeScript for type safety
 - **Deployment:** Netlify with CI/CD
 
-## ✨ Features
+## Features
 
-- 🌙 **Dark/Light Mode** - Toggle between themes
-- 📱 **Fully Responsive** - Optimized for all device sizes
-- ⚡ **Fast Performance** - Static site generation with Next.js
-- 🎨 **Smooth Animations** - Framer Motion powered transitions
-- 📧 **Contact Form** - Netlify Forms integration
-- 🔍 **SEO Optimized** - Meta tags and structured data
-- ♿ **Accessible** - WCAG compliant design
+- **Dark/Light Mode** - Toggle between themes
+- **Fully Responsive** - Optimized for all device sizes
+- **Fast Performance** - Static site generation with Next.js
+- **Smooth Animations** - Framer Motion powered transitions
+- **Contact Form** - Netlify Forms integration
+- **SEO Optimized** - Meta tags and structured data
+- **Accessible** - WCAG compliant design
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 src/
@@ -50,7 +50,7 @@ src/
 └── lib/                   # Utility functions
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -85,7 +85,7 @@ src/
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
 
-## 🎯 About Me
+## About Me
 
 I'm a **Quality Engineering & Automation Specialist** with a Master's degree in Engineering from San Jose State University. My expertise spans:
 
@@ -95,13 +95,13 @@ I'm a **Quality Engineering & Automation Specialist** with a Master's degree in 
 - **Frontend Development** - React, Next.js, Tailwind CSS
 - **AI & Machine Learning** - OpenAI API, LangChain, XGBoost
 
-## 💼 Professional Experience
+## Professional Experience
 
 - **SDET** at Radian Group (Jun 2025 - Present)
 - **Quality Engineering Intern** at Affinity Solutions (Jun 2024 - Aug 2024)
 - **Software QA Engineer** at Cognizant (Mar 2021 - Aug 2023)
 
-## 🏆 Featured Projects
+## Featured Projects
 
 1. **Multi-Agent LLM for Reducing Unsheltered Homelessness** - ACMLC 2025
 2. **Restaurant Recommender Android App** - Location-based recommendations
@@ -114,7 +114,7 @@ I'm a **Quality Engineering & Automation Specialist** with a Master's degree in 
 - **LinkedIn:** [linkedin.com/in/vishvaasv](https://www.linkedin.com/in/vishvaasv/)
 - **GitHub:** [github.com/Vishvaas02](https://github.com/Vishvaas02)
 
-## 🔧 Customization
+## Customization
 
 To customize this portfolio for your own use:
 
@@ -124,18 +124,8 @@ To customize this portfolio for your own use:
 4. **Update skills** in `src/components/sections/skills.tsx`
 5. **Configure contact form** in Netlify dashboard
 
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-
-## 🙏 Acknowledgments
-
-- Design inspiration from modern portfolio websites
-- Icons by [Lucide](https://lucide.dev/)
-- UI components by [Radix UI](https://www.radix-ui.com/)
 
 ---
 
-⭐ **Star this repository** if you found it helpful!
+**Star this repository** if you found it helpful!
 
-**Built with ❤️ by Vishvaas Vasudeva Rao**
