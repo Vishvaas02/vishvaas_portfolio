@@ -1,3 +1,5 @@
+import { Plus } from 'lucide-react'
+
 const roles = [
   {
     company: 'Radian Group', title: 'Software Development Engineer in Test',
@@ -32,6 +34,9 @@ export function Experience() {
       <summary>
         <span>{role.company}<small>{role.dates}</small></span>
         <span>{role.title}</span>
+        <span className="job-toggle" aria-hidden="true">
+          <Plus size={22} />
+        </span>
       </summary>
       <div>{role.points.map(point => <p key={point}>{point}</p>)}</div>
     </details>)}

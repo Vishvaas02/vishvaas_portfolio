@@ -1,6 +1,5 @@
 'use client'
 
-import { GlassLink } from "./glass-link"
 import { motion } from "framer-motion"
 import { useState, useEffect } from 'react'
 import { Moon, Sun, Menu, X } from 'lucide-react'
@@ -36,7 +35,7 @@ export function Navigation() {
       <button aria-label="Toggle theme" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
         <Moon className="dark:hidden" size={19}/><Sun className="hidden dark:block" size={19}/>
       </button>
-      <GlassLink className="primary" href="/#contact" onClick={() => setOpen(false)}>Contact</GlassLink>
+      <a className="btn primary" href="/#contact" onClick={() => setOpen(false)}>Contact</a>
       <button className="menu" aria-label="Menu" aria-expanded={open} aria-controls="sections" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</button>
     </div>
   </header>
