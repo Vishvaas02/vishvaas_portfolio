@@ -120,13 +120,11 @@ main { background:var(--paper) }
 .mast { position:fixed; top:16px; inset-inline:0; z-index:20; pointer-events:none }
 .bar { height:60px; padding:0 14px 0 26px; border-radius:36px; pointer-events:auto; gap:28px; font-size:14px; letter-spacing:-.01em }
 .brand { font-size:21px; letter-spacing:-.05em; font-weight:700; margin-right:auto }
-.bar nav { gap:32px; color:var(--copy) }
-.bar nav a { transition:color .2s }
+.bar nav { gap:4px; color:var(--copy) }
+.bar nav a { position:relative; isolation:isolate; padding:7px 14px; transition:color .2s }
 .bar nav a[aria-current],.bar nav a:hover,.bar button:hover,#projects a { color:var(--blue) }
 .menu { display:none }
 .btn { justify-content:center; gap:6px; border-radius:999px; height:47px; padding:0 22px; font-size:17px; letter-spacing:-.02em; color:var(--blue); border:1px solid currentColor; transition:background-color .25s }
-.solid,.btn:hover { background:#0071e3; border-color:transparent; color:white }
-.solid:hover { background:#0077ed }
 .bar .btn { height:31px; padding-inline:16px; font-size:14px }
 .hero { text-align:center; position:relative; isolation:isolate; overflow:hidden; padding:clamp(134px,12vw,178px) 0 110px }
 .silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(black 72%,transparent 91%); animation:drift 21s ease-in-out infinite alternate }
@@ -150,7 +148,6 @@ main { background:var(--paper) }
 .test-ring circle { stroke:var(--rule); stroke-width:7; fill:none }
 .test-ring circle+circle { stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.2,1) }
 .report button { background:var(--ink); color:var(--paper); border-radius:999px; padding:7px 16px; gap:7px; font-size:14px; font-weight:500 }
-.report button:hover { opacity:.82 }
 .checks { padding:0 9% }
 .result { text-align:left; gap:12px; min-height:42px; letter-spacing:-.015em; font-size:16px }
 .result+.result { border-top:1px solid var(--rule) }
@@ -266,7 +263,7 @@ main { background:var(--paper) }
 }
 .hero { background:linear-gradient(transparent 68%,var(--paper) 99%),var(--sky) }
 .silk { opacity:.74 }
-.bar,.runner,.actions .btn:not(.solid),.segments,.bar .expanded,#contact .max-w-xl {
+.bar,.runner,.actions .glass-link:not(.primary) .btn,.segments,.bar .expanded,#contact .max-w-xl {
   background:linear-gradient(136deg,var(--edge),transparent 34% 76%,var(--edge)),var(--pane);
   border:1px solid var(--edge);
   box-shadow:inset 0 1px 1px var(--shine), inset 1px 0 2px var(--edge), inset -1px -2px 2px var(--edge),0 8px 30px var(--depth);
@@ -291,8 +288,8 @@ main { background:var(--paper) }
 .window { height:52px }
 .test-ring { color:var(--ink) }
 .test-ring circle { stroke:#ffffff6b }
-.solid { background:linear-gradient(#1375d3,#0063bc); box-shadow:inset 0 2px 3px #ffffff69,0 5px 16px #00579c1c }
-.actions .btn:not(.solid) { color:var(--ink) }
+.primary .btn { color:white; border-color:transparent; background:linear-gradient(#1375d3,#0063bc); box-shadow:inset 0 2px 3px #ffffff69,0 5px 16px #00579c1c }
+.actions .glass-link:not(.primary) .btn { color:var(--ink) }
 .report button { box-shadow:inset 0 2px 3px #ffffff50,0 5px 14px #16236c20 }
 .metrics { padding-top:0 }
 .skill-grid>*,#projects article { background:var(--glass); border:1px solid var(--edge); box-shadow:inset 0 1px 2px var(--shine),0 6px 26px #3136760c }
@@ -304,7 +301,7 @@ main { background:var(--paper) }
   .intro p { color:var(--ink) }
 }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
-  .runner,.bar,.actions .btn:not(.solid),#contact .max-w-xl { background:var(--paper); backdrop-filter:none }
+  .runner,.bar,.actions .glass-link:not(.primary) .btn,#contact .max-w-xl { background:var(--paper); backdrop-filter:none }
   .silk { opacity:.15 }
 }
 
@@ -354,13 +351,8 @@ main { background:var(--paper) }
   .btn svg,.skill-grid svg,.job summary:after {
     transition:translate .38s var(--ease-out),transform .4s var(--ease-out),background-color .3s;
   }
-  .btn:active,.bar button:active,.report button:active,#contact form button:active,.social-icon:active {
+  .glass-link:active .btn,.bar button:active,.report button:active,#contact form button:active,.social-icon:active {
     scale:.965; translate:0 0; transition-duration:90ms;
-  }
-  .bar nav a { position:relative }
-  .bar nav a:after {
-    content:""; position:absolute; bottom:-5px; left:0; right:0; height:1.5px;
-    border-radius:3px; background:currentColor; scale:0 1; transition:scale .32s var(--ease-out);
   }
   .job { interpolate-size:allow-keywords }
   .job::details-content {
@@ -370,13 +362,12 @@ main { background:var(--paper) }
   .job[open]::details-content { height:auto; opacity:1 }
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .btn:hover:not(:active),.report button:enabled:hover:not(:active),#contact form button:hover:not(:active) {
+  .report button:enabled:hover:not(:active),#contact form button:hover:not(:active) {
     translate:0 -2px;
     box-shadow:inset 0 1px 2px var(--shine),0 8px 21px var(--depth);
   }
-  .actions .solid:hover svg { translate:3px 0 }
+  .actions .primary:hover svg { translate:3px 0 }
   .actions [download]:hover svg { translate:0 2px }
-  .bar nav a:hover:after { scale:1 1 }
   .bar button:hover:not(:active),.social-icon:hover:not(:active) { scale:1.08 }
   .job summary:hover:after { background:color-mix(in srgb,var(--blue) 13%,var(--wash)) }
   .skill-grid>*:is(:hover,:focus-within) {
@@ -385,4 +376,41 @@ main { background:var(--paper) }
   }
   #skills .skill-grid>div:hover svg { translate:0 -2px }
   #projects a:hover svg { translate:2px -2px }
+}
+
+.glass-link { display:inline-flex; border-radius:999px }
+.glass-link .btn { position:relative; isolation:isolate; overflow:hidden; pointer-events:none }
+.gloss {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  opacity:0;
+  background:radial-gradient(ellipse 55% 110% at 50% 0%,#ffffff47,transparent 90%);
+  mask-image:linear-gradient(90deg,transparent,#000 22% 78%,transparent);
+  transition:opacity .4s ease-out;
+}
+.glass-link:not(.primary) .gloss {
+  background:radial-gradient(ellipse 54% 110% at 50% 0%,var(--shine),transparent 90%);
+}
+.nav-glass {
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:color-mix(in srgb,var(--ink) 6%,transparent);
+  border-radius:999px;
+  pointer-events:none;
+}
+@media (hover:hover) and (pointer:fine) {
+  .glass-link:hover .gloss { opacity:1; transition-duration:.2s }
+  .glass-link.primary:hover .btn {
+    box-shadow:inset 0 1px 2px #ffffff9e,inset 0 -1px 2px #003b8921,
+      0 8px 20px -5px #0058bc52,0 2px 5px #00559914;
+  }
+  .actions .glass-link:not(.primary):hover .btn {
+    box-shadow:inset 0 1px 2px var(--shine),inset 0 -1px 2px var(--edge),0 9px 22px var(--depth);
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .glass-link:hover:not(:active) .btn { translate:0 -1px; scale:1.035 }
+  .bar .glass-link:hover:not(:active) .btn { scale:1.055 }
 }
