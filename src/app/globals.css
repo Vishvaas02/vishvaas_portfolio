@@ -150,8 +150,8 @@ main { background:var(--paper) }
 }
 .bar .btn { height:31px; padding-inline:16px; font-size:14px }
 .hero { text-align:center; position:relative; isolation:isolate; overflow:hidden; padding:clamp(134px,12vw,178px) 0 110px }
-.silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(black 72%,transparent 91%); animation:drift 21s ease-in-out infinite alternate }
-.dark .silk { filter:brightness(.43) }
+.silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(transparent 2%,black 55%,black 70%,transparent 90%); animation:drift 32s ease-in-out infinite alternate }
+.dark .silk { filter:blur(7px) brightness(.32) }
 .intro { margin:0 auto 61px; width:96% }
 .hero h1 { font-size:clamp(50px,6.35vw,92px); line-height:1.06; font-weight:650; letter-spacing:-.032em }
 .specialty { display:inline-block; font-size:clamp(29px,3.35vw,50px); line-height:1.18; letter-spacing:-.025em; font-weight:600; margin-top:10px; padding:0 3px 4px; color:var(--copy) }
@@ -285,17 +285,17 @@ main { background:var(--paper) }
   --shine:rgb(255 255 255 / .85);
   --edge:rgb(255 255 255 / .52);
   --depth:rgb(33 42 56 / .12);
-  --sky:radial-gradient(ellipse at 50% 27%,#fff 4%,transparent 59%),linear-gradient(123deg,#dce6ef,#f6f7f9 40%,#f4f3f5 72%,#e2e4ea);
+  --sky:radial-gradient(ellipse at 50% 27%,#fff 4%,transparent 59%),linear-gradient(123deg,#edf2f7,#fafbfc 40%,#f9f9fb 72%,#eff0f4);
 }
 .dark {
   --pane:rgb(19 21 25 / .58);
   --shine:rgb(255 255 255 / .42);
   --edge:rgb(255 255 255 / .2);
   --depth:rgb(0 0 0 / .32);
-  --sky:radial-gradient(ellipse at 50% 27%,#0d0e11 8%,transparent 60%),linear-gradient(120deg,#222b34,#15161a 45%,#2a2b32);
+  --sky:radial-gradient(ellipse at 50% 27%,#0d0e11 8%,transparent 60%),linear-gradient(120deg,#171b20,#121316 45%,#1b1c21);
 }
 .hero { background:linear-gradient(transparent 68%,var(--paper) 99%),var(--sky) }
-.silk { opacity:.74 }
+.silk { opacity:.32; filter:blur(7px) }
 .bar,.runner,.segments,.bar .expanded,#contact .max-w-xl {
   background:linear-gradient(136deg,var(--edge),transparent 34% 76%,var(--edge)),var(--pane);
   border:1px solid var(--edge);
