@@ -1,3 +1,7 @@
+"use client"
+import { useState } from "react"
+import { MonitorCheck, GitBranch, Cloud, Code2, Gauge, BrainCircuit } from "lucide-react"
+
 const groups = [
   ['Test automation', 'Selenium, Playwright, Appium, Pytest, WebdriverIO, Cucumber, UFT'],
   ['Development & CI/CD', 'Git, CI/CD, Jenkins, GitHub Actions, GitLab CI/CD, Docker'],
@@ -7,10 +11,28 @@ const groups = [
   ['AI & test management', 'Ollama, cloud LLM APIs, Jira, Azure Boards, qTest'],
 ]
 
+const icons = [MonitorCheck, GitBranch, Cloud, Code2, Gauge, BrainCircuit]
+const filters = [
+  { name: 'All', items: [0,1,2,3,4,5] },
+  { name: 'Testing', items: [0,4,5] },
+  { name: 'DevOps', items: [1,2] },
+  { name: 'Code', items: [3] },
+]
+
 export function Skills() {
+  const [filter, setFilter] = useState(filters[0])
   return <section id="skills" className="tinted"><div className="wrap block-section">
-    <h2>Skills<span>.</span></h2>
-    <div className="skill-grid">{groups.map(([name, tools]) =>
-      <div key={name}><h3>{name}</h3><p>{tools}</p></div>)}</div>
+    <div className="skill-heading">
+      <h2>Skills</h2>
+      <div className="segments" role="group" aria-label="Filter skills">
+        {filters.map(option => <button key={option.name} aria-pressed={filter === option}
+          onClick={() => setFilter(option)}>{option.name}</button>)}
+      </div>
+    </div>
+    <div className="skill-grid" aria-live="polite">{filter.items.map(i => {
+      const [name, tools] = groups[i]
+      const Icon = icons[i]
+      return <div key={name}><Icon size={30}/><h3>{name}</h3><p>{tools}</p></div>
+    })}</div>
   </div></section>
 }

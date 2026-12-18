@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Check, X, Play, Terminal, Loader2 } from 'lucide-react'
+import { Check, X, Play, Loader2 } from 'lucide-react'
 
 const tests = [
   ['Page has one main heading', () => document.querySelectorAll('h1').length === 1],
@@ -30,18 +30,32 @@ export function Runner() {
   }, [results, run])
   const passed = results.filter(Boolean).length
   const done = results.length === tests.length
-  return <div className="runner">
-    <div className="window"><i/><i/><i/><span>portfolio.spec.ts</span></div>
+  return <div className="runner" onPointerMove={event => {
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const panel = event.currentTarget
+    panel.style.setProperty("--glint", (event.clientX - panel.getBoundingClientRect().left) + "px")
+  }}>
+    <div className="window"><i/><i/><i/><span>Portfolio smoke tests</span></div>
     <div className="suite">
-      <div className="command"><Terminal size={18}/> Portfolio smoke tests</div>
-      {tests.map(([label], i) => <div key={label} className="result">
-        {results[i] === undefined ? <Loader2 className="animate-spin"/> : results[i] ? <Check/> : <X color="#ff8989"/>}
-        {label}
-      </div>)}
-      <div className="track"><div style={{width: (100*passed/tests.length)+'%'}}/></div>
       <div className="report">
-        <span role="status">{done ? passed+' / '+tests.length+' passed' : 'Running…'}</span>
-        <button disabled={!done} onClick={() => {setResults([]);setRun(run+1)}}><Play size={13} fill="currentColor"/>Run tests</button>
+        <div className="test-ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="45" />
+            <circle cx="50" cy="50" r="45" pathLength="100" strokeDasharray="100"
+              strokeDashoffset={100 - 100 * passed / tests.length}/>
+          </svg>
+          <div role="status"><strong>{passed}/{tests.length}</strong>{done ? 'Passed' : 'Running'}</div>
+        </div>
+        <button disabled={!done} onClick={() => {setResults([]);setRun(run+1)}}>
+          <Play size={12} fill="currentColor"/>Run tests
+        </button>
+      </div>
+      <div className="checks">
+        {tests.map(([label], i) => <div key={label} className="result">
+          {results[i] === undefined ? <Loader2 aria-label="Pending" className="animate-spin"/> :
+            results[i] ? <Check aria-label="Passed" className="pass"/> : <X aria-label="Failed" className="fail"/>}
+          {label}
+        </div>)}
       </div>
     </div>
   </div>

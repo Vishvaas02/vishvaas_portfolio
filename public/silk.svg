@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="blue" x1=".1" y1=".7" x2=".45" y2=".32">
+      <stop stop-color="#4838fa"/>
+      <stop offset=".28" stop-color="#0b72ff"/>
+      <stop offset=".53" stop-color="#69d6ff"/>
+      <stop offset=".73" stop-color="#e3faff"/>
+      <stop offset="1" stop-color="#92d5ff"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".8" y1=".88" x2=".27" y2=".25">
+      <stop stop-color="#4555ff"/>
+      <stop offset=".4" stop-color="#b176ff"/>
+      <stop offset=".63" stop-color="#f8bbff"/>
+      <stop offset=".94" stop-color="#fff3fd"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1=".12" y1=".33" x2=".16" y2=".88">
+      <stop stop-color="#f7ffff"/>
+      <stop offset=".13" stop-color="#84eeff"/>
+      <stop offset=".54" stop-color="#0b81fa"/>
+      <stop offset=".82" stop-color="#2837ed"/>
+      <stop offset="1" stop-color="#74baff"/>
+    </linearGradient>
+    <linearGradient id="veil" x1=".19" y1=".5" x2=".76" y2=".76">
+      <stop stop-color="#92e5ff"/>
+      <stop offset=".45" stop-color="#6270ff"/>
+      <stop offset=".77" stop-color="#9767ff"/>
+      <stop offset="1" stop-color="#efa8ff"/>
+    </linearGradient>
+    <linearGradient id="glow" x1=".75" y1=".32" x2=".83" y2=".77">
+      <stop stop-color="#ffd8ff"/>
+      <stop offset=".35" stop-color="#c792ff"/>
+      <stop offset=".72" stop-color="#7650fb"/>
+      <stop offset="1" stop-color="#274fff"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#ffffff99" stroke-width="2">
+    <path fill="url(#blue)" d="M-5 10C450 112 150 860 1310 506L1650 950H-5Z"/>
+    <path fill="url(#rose)" d="M1605 0C1140 70 1440 815 92 521L0 980H1605Z"/>
+    <path fill="url(#ribbon)" d="M-5 190C550 280 172 975 1608 446V970H-5Z"/>
+    <path fill="url(#glow)" d="M1605 159C1230 300 1460 700 470 588S220 600 -10 701V980H1605Z"/>
+    <path fill="url(#blue)" d="M-10 349C500 301 667 995 1610 382V980H-10Z"/>
+    <path fill="url(#veil)" d="M-5 396C612 430 517 1020 1605 444V980H-5Z"/>
+    <path fill="url(#ribbon)" d="M-10 802C600 95 991 1054 1610 571V980H-10Z"/>
+    <path fill="url(#rose)" d="M-5 969C760 332 860 1010 1610 643V980H-5Z"/>
+  </g>
+</svg>

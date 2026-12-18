@@ -121,7 +121,7 @@ export function Contact() {
               viewport={{ once: false, amount: 0.3 }}
               className="text-4xl font-semibold text-gray-900 dark:text-white tracking-tight"
             >
-              Get in Touch
+              Get in touch
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -131,7 +131,7 @@ export function Contact() {
               viewport={{ once: false, amount: 0.3 }}
               className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
             >
-              Have a QA role or an automation project in mind? <a className="underline" href="mailto:vishvaasgv@gmail.com">vishvaasgv@gmail.com</a>
+              San Jose, CA ·  <a className="underline" href="mailto:vishvaasgv@gmail.com">vishvaasgv@gmail.com</a>
             </motion.p>
           </div>
 

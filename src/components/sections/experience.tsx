@@ -27,10 +27,13 @@ const roles = [
 
 export function Experience() {
   return <section id="experience" className="wrap block-section">
-    <h2>Experience<span>.</span></h2>
-    {roles.map(role => <article className="role" key={role.company}>
-      <div><h3>{role.company}</h3><small>{role.dates}</small></div>
-      <div><h4>{role.title}</h4>{role.points.map(point => <p key={point}>{point}</p>)}</div>
-    </article>)}
+    <h2>Experience</h2>
+    {roles.map((role, index) => <details className="job" open={index === 0} key={role.company}>
+      <summary>
+        <span>{role.company}<small>{role.dates}</small></span>
+        <span>{role.title}</span>
+      </summary>
+      <div>{role.points.map(point => <p key={point}>{point}</p>)}</div>
+    </details>)}
   </section>
 }
