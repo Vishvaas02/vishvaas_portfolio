@@ -22,12 +22,12 @@ const projects = [
 
 export function Projects() {
   return <section id="projects" className="wrap block-section">
-    <h2>Selected projects<span>.</span></h2>
+    <h2>Selected projects</h2>
     <div className="skill-grid">{projects.map(project =>
       <article key={project.title}><h3>{project.title}</h3><p>{project.detail}</p>
         {project.href ? <a href={project.href}>{project.label} <ArrowUpRight size={16}/></a> : <small>{project.label}</small>}
       </article>)}</div>
-    <h2 className="education">Education<span>.</span></h2>
+    <h2 className="education">Education</h2>
     <div className="role"><h3>San Jose State University</h3><p>MS in Engineering, Applied AI &amp; Software Systems · 2025 · GPA 3.9/4.0</p></div>
     <div className="role"><h3>JSS Science &amp; Technology University</h3><p>BE in Information Science &amp; Engineering · 2021 · GPA 3.6/4.0</p></div>
   </section>
