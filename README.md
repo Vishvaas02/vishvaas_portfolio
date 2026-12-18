@@ -85,6 +85,14 @@ src/
 - `npm run start` - Start production server
 - `npm run lint` - Run ESLint
 
+### Unit tests
+
+Run `npm test` for a single pass or `npm run test:watch` to rerun affected tests as you edit.
+To run just the contact form tests, use `npm test -- tests/contact.test.tsx`.
+
+Vitest and React Testing Library render the components in jsdom. No development server is required.
+The tests mock contact submissions and simulate viewport widths. Use the browser to check actual layout and motion.
+
 ## About Me
 
 I'm a **Quality Engineering & Automation Specialist** with a Master's degree in Engineering from San Jose State University. My expertise spans:
