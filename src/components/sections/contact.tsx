@@ -131,7 +131,7 @@ export function Contact() {
               viewport={{ once: false, amount: 0.3 }}
               className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
             >
-              Feel free to reach out for opportunities, collaborations, or just to say hello!
+              Have a QA role or an automation project in mind? <a className="underline" href="mailto:vishvaasgv@gmail.com">vishvaasgv@gmail.com</a>
             </motion.p>
           </div>
 
