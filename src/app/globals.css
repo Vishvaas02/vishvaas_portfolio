@@ -124,20 +124,19 @@ main { background:var(--paper) }
 .bar nav a { transition:color .2s }
 .bar nav a[aria-current],.bar nav a:hover,.bar button:hover,#projects a { color:var(--blue) }
 .menu { display:none }
-.btn { justify-content:center; gap:6px; border-radius:999px; height:47px; padding:0 22px; font-size:17px; letter-spacing:-.02em; color:var(--blue); border:1px solid currentColor; transition:transform .25s,background .25s }
+.btn { justify-content:center; gap:6px; border-radius:999px; height:47px; padding:0 22px; font-size:17px; letter-spacing:-.02em; color:var(--blue); border:1px solid currentColor; transition:background-color .25s }
 .solid,.btn:hover { background:#0071e3; border-color:transparent; color:white }
-.solid:hover { background:#0077ed; transform:scale(1.025) }
-.btn:active { transform:scale(.97) }
+.solid:hover { background:#0077ed }
 .bar .btn { height:31px; padding-inline:16px; font-size:14px }
 .hero { text-align:center; position:relative; isolation:isolate; overflow:hidden; padding:clamp(134px,12vw,178px) 0 110px }
-.silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(black 72%,transparent 91%); animation:drift 12s ease-in-out infinite alternate }
+.silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(black 72%,transparent 91%); animation:drift 21s ease-in-out infinite alternate }
 .dark .silk { filter:brightness(.43) }
-.intro { margin:0 auto 61px; width:96%; animation:enter .8s both }
+.intro { margin:0 auto 61px; width:96% }
 .hero h1 { font-size:clamp(50px,6.35vw,92px); line-height:1.06; font-weight:650; letter-spacing:-.032em }
 .specialty { display:inline-block; font-size:clamp(29px,3.35vw,50px); line-height:1.18; letter-spacing:-.025em; font-weight:600; margin-top:10px; padding:0 3px 4px; color:var(--copy) }
 .intro p { margin:18px auto 28px; max-width:570px; font-size:21px; line-height:1.39; letter-spacing:-.012em; text-wrap:balance; color:var(--copy) }
 .actions { justify-content:center; gap:14px }
-.runner { width:min(630px,90%); margin:auto; background:var(--glass); border:1px solid #ffffff8f; border-radius:24px; backdrop-filter:blur(28px) saturate(140%); box-shadow:0 24px 55px -16px #1c196e48,0 3px 12px #0e1a4810; animation:enter .8s .12s backwards }
+.runner { width:min(630px,90%); margin:auto; background:var(--glass); border:1px solid #ffffff8f; border-radius:24px; backdrop-filter:blur(28px) saturate(140%); box-shadow:0 24px 55px -16px #1c196e48,0 3px 12px #0e1a4810; animation:arrive .88s .25s var(--ease-out) backwards }
 .dark .runner { border-color:var(--rule) }
 .window { position:relative; justify-content:center; font-weight:600; font-size:15px; height:48px; border-bottom:1px solid var(--rule); letter-spacing:-.015em }
 .window i { position:absolute; left:20px; width:12px; height:12px; border-radius:50%; background:#ff5f57 }
@@ -149,14 +148,14 @@ main { background:var(--paper) }
 .test-ring strong { font-size:31px; line-height:1.1; display:block; color:var(--ink); letter-spacing:-.05em }
 .test-ring svg { position:absolute; inset:0; transform:rotate(-90deg) }
 .test-ring circle { stroke:var(--rule); stroke-width:7; fill:none }
-.test-ring circle+circle { stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset .32s ease-out }
+.test-ring circle+circle { stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset .38s cubic-bezier(.3,.7,.2,1) }
 .report button { background:var(--ink); color:var(--paper); border-radius:999px; padding:7px 16px; gap:7px; font-size:14px; font-weight:500 }
 .report button:hover { opacity:.82 }
 .checks { padding:0 9% }
 .result { text-align:left; gap:12px; min-height:42px; letter-spacing:-.015em; font-size:16px }
 .result+.result { border-top:1px solid var(--rule) }
 .result svg { width:19px; height:19px; padding:3px; border-radius:50%; flex:none; stroke-width:3 }
-.pass,.fail { background:var(--green); color:white; animation:pop .32s }
+.pass,.fail { background:var(--green); color:white; animation:pop .32s var(--ease-out) }
 .fail { background:#d53434 }
 .metrics,.skill-grid { display:grid; grid-template-columns:repeat(3,1fr) }
 .metrics { padding:24px 0 70px; text-align:center; color:var(--copy); font-size:17px }
@@ -169,21 +168,22 @@ main { background:var(--paper) }
 .block-section p { color:var(--copy); font-size:17px; line-height:1.55; margin-top:12px; letter-spacing:-.01em }
 .job,.role { border-top:1px solid var(--rule) }
 .job summary,.role { display:grid; grid-template-columns:32% 1fr auto; gap:24px; align-items:center; padding-block:26px }
+.job>div p:first-child { margin-top:0 }
 .job summary { cursor:pointer; list-style:none }
 .job summary::-webkit-details-marker { display:none }
 .job summary:after { content:'+'; border-radius:50%; background:var(--wash); height:34px; width:34px; display:grid; place-content:center; transition:transform .3s; font-weight:400 }
 .job[open] summary:after { transform:rotate(45deg) }
-.job[open]>div { margin:-16px 5% 30px calc(32% + 24px); animation:enter .4s }
+.job>div { margin:0 5% 30px calc(32% + 24px) }
 .block-section small,#projects a { display:flex; align-items:center; gap:6px; font-size:15px; margin-top:10px; font-weight:500; color:var(--copy); letter-spacing:0 }
 .tinted,#contact { background:var(--wash) }
 .skill-heading { justify-content:space-between; margin-bottom:36px }
 .skill-heading h2 { margin:0 }
 .segments { padding:4px; border-radius:999px; background:var(--rule) }
 .segments button { padding:7px 18px; border-radius:999px; font-size:14px; transition:background .25s }
-.segments [aria-pressed=true] { background:var(--paper); box-shadow:0 2px 6px #0001 }
+.segments button { position:relative; isolation:isolate }
+.selection { position:absolute; inset:0; border-radius:inherit; z-index:-1; background:var(--paper); box-shadow:0 2px 6px #0001 }
 .skill-grid { gap:20px }
-.skill-grid>* { padding:32px; border-radius:26px; background:var(--paper); transition:transform .35s; animation:enter .5s }
-.skill-grid>*:hover { transform:translateY(-4px) }
+.skill-grid>* { padding:32px; border-radius:26px; background:var(--paper); transition:translate .42s var(--ease-out),box-shadow .42s var(--ease-out) }
 .skill-grid>div svg { margin-bottom:26px; color:var(--blue) }
 #projects article { background:var(--wash); display:flex; flex-direction:column }
 #projects article p { flex:1; padding-bottom:18px }
@@ -194,7 +194,6 @@ main { background:var(--paper) }
 #contact form button { border-radius:99px; background:#0071e3 }
 #contact .max-w-xl { border-radius:25px }
 @keyframes drift { from { transform:translate(-4%,3%) scale(1.03) } to { transform:translate(4%,-3%) scale(1.06) } }
-@keyframes enter { from { transform:translateY(18px); opacity:0 } }
 @keyframes pop { from { transform:scale(.4) } }
 @media(max-width:880px) {
   .metrics { font-size:15px }
@@ -222,7 +221,7 @@ main { background:var(--paper) }
   .job summary,.role { grid-template-columns:1fr auto; gap:10px }
   .job summary span+span,.role p { grid-row:2; font-size:17px }
   .job summary:after { grid-area:1/2 }
-  .job[open]>div { margin:-12px 0 24px }
+  .job>div { margin:0 0 24px }
   .skill-grid { grid-template-columns:1fr }
   .skill-heading { align-items:start; flex-direction:column; gap:20px }
   .segments button { padding-inline:13px }
@@ -282,9 +281,10 @@ main { background:var(--paper) }
   box-shadow:inset 0 2px 2px var(--shine),inset 2px 0 3px var(--edge),inset -2px -3px 4px var(--edge),0 26px 62px -12px var(--depth),0 4px 14px #253e8217;
   backdrop-filter:blur(19px) saturate(110%);
 }
-.runner:before {
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(ellipse 56% 115% at var(--glint,16%) 0%,var(--shine),transparent 88%);
+.runner { overflow:hidden }
+.reflection {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(ellipse 27% 115% at 33% 0%,var(--shine),transparent 88%);
   opacity:.55;
 }
 .window,.suite { position:relative }
@@ -293,7 +293,6 @@ main { background:var(--paper) }
 .test-ring circle { stroke:#ffffff6b }
 .solid { background:linear-gradient(#1375d3,#0063bc); box-shadow:inset 0 2px 3px #ffffff69,0 5px 16px #00579c1c }
 .actions .btn:not(.solid) { color:var(--ink) }
-.actions .btn:hover { transform:scale(1.04) }
 .report button { box-shadow:inset 0 2px 3px #ffffff50,0 5px 14px #16236c20 }
 .metrics { padding-top:0 }
 .skill-grid>*,#projects article { background:var(--glass); border:1px solid var(--edge); box-shadow:inset 0 1px 2px var(--shine),0 6px 26px #3136760c }
@@ -307,4 +306,83 @@ main { background:var(--paper) }
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more) {
   .runner,.bar,.actions .btn:not(.solid),#contact .max-w-xl { background:var(--paper); backdrop-filter:none }
   .silk { opacity:.15 }
+}
+
+/* Motion follows reading order. Controls settle faster than glass surfaces. */
+:root { --ease-out:cubic-bezier(.22,1,.36,1) }
+@keyframes arrive {
+  from { opacity:0; translate:0 16px }
+  to { opacity:1; translate:0 0 }
+}
+@keyframes tick {
+  from { stroke-dashoffset:24 }
+  to { stroke-dashoffset:0 }
+}
+@keyframes menu-in {
+  from { opacity:0; transform:translateY(-6px) scale(.98) }
+}
+@keyframes count-in {
+  from { opacity:.35; translate:0 4px }
+}
+:where(a,button,summary):focus-visible {
+  outline:3px solid var(--blue);
+  outline-offset:4px;
+}
+.queued { opacity:.33 }
+.specialty { font-weight:650 }
+#contact form :is(input,textarea) {
+  transition:border-color .22s, box-shadow .22s;
+}
+#contact form :is(input,textarea):focus {
+  border-color:var(--blue);
+  outline:none;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 17%,transparent);
+}
+@media(prefers-reduced-motion:no-preference) {
+  .intro > * { animation:arrive .75s var(--ease-out) backwards }
+  .intro .specialty { animation-delay:65ms }
+  .intro p { animation-delay:125ms }
+  .intro .actions { animation-delay:185ms }
+  .test-ring strong { animation:count-in .23s var(--ease-out) }
+  .pass path { stroke-dasharray:24; animation:tick .32s .04s var(--ease-out) backwards }
+  .bar .expanded { transform-origin:top right; animation:menu-in .3s var(--ease-out) }
+  .bar button svg { animation:menu-in .26s var(--ease-out) }
+  .btn,.bar button,.report button,.social-icon,#contact form button,.segments button {
+    transition:scale .32s var(--ease-out), translate .32s var(--ease-out),
+      background-color .2s, color .2s, opacity .2s, box-shadow .32s;
+  }
+  .btn svg,.skill-grid svg,.job summary:after {
+    transition:translate .38s var(--ease-out),transform .4s var(--ease-out),background-color .3s;
+  }
+  .btn:active,.bar button:active,.report button:active,#contact form button:active,.social-icon:active {
+    scale:.965; translate:0 0; transition-duration:90ms;
+  }
+  .bar nav a { position:relative }
+  .bar nav a:after {
+    content:""; position:absolute; bottom:-5px; left:0; right:0; height:1.5px;
+    border-radius:3px; background:currentColor; scale:0 1; transition:scale .32s var(--ease-out);
+  }
+  .job { interpolate-size:allow-keywords }
+  .job::details-content {
+    height:0; overflow:clip; opacity:0;
+    transition:height .42s var(--ease-out),opacity .25s,content-visibility .42s allow-discrete;
+  }
+  .job[open]::details-content { height:auto; opacity:1 }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .btn:hover:not(:active),.report button:enabled:hover:not(:active),#contact form button:hover:not(:active) {
+    translate:0 -2px;
+    box-shadow:inset 0 1px 2px var(--shine),0 8px 21px var(--depth);
+  }
+  .actions .solid:hover svg { translate:3px 0 }
+  .actions [download]:hover svg { translate:0 2px }
+  .bar nav a:hover:after { scale:1 1 }
+  .bar button:hover:not(:active),.social-icon:hover:not(:active) { scale:1.08 }
+  .job summary:hover:after { background:color-mix(in srgb,var(--blue) 13%,var(--wash)) }
+  .skill-grid>*:is(:hover,:focus-within) {
+    translate:0 -5px;
+    box-shadow:inset 0 1px 2px var(--shine),0 13px 30px -9px var(--depth);
+  }
+  #skills .skill-grid>div:hover svg { translate:0 -2px }
+  #projects a:hover svg { translate:2px -2px }
 }

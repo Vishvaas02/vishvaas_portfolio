@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState } from 'react'
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 
 const contactLinks = [
@@ -72,7 +71,7 @@ export function Contact() {
     try {
       const form = e.target as HTMLFormElement
       const formData = new FormData(form)
-      
+
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -104,71 +103,41 @@ export function Contact() {
   return (
     <section id="contact" className="py-20 bg-gray-50 dark:bg-gray-900">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
+        <div
           className="space-y-12"
         >
           <div className="text-center space-y-4">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: false, amount: 0.3 }}
+            <h2
               className="text-4xl font-semibold text-gray-900 dark:text-white tracking-tight"
             >
               Get in touch
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: false, amount: 0.3 }}
+            </h2>
+            <p
               className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto"
             >
               San Jose, CA ·  <a className="underline" href="mailto:vishvaasgv@gmail.com">vishvaasgv@gmail.com</a>
-            </motion.p>
+            </p>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: false, amount: 0.3 }}
+          <div
             className="flex justify-center space-x-8"
           >
-            {contactLinks.map((link, index) => (
-              <motion.a
+            {contactLinks.map(link => (
+              <a
                 key={link.name}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: false, amount: 0.3 }}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-all hover:scale-110"
+                className="p-3 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 social-icon"
               >
                 <span className="sr-only">{link.name}</span>
                 {link.icon}
-              </motion.a>
+              </a>
             ))}
-          </motion.div>
+          </div>
 
           <div className="max-w-xl mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-sm p-8">
-            <motion.form
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: false, amount: 0.3 }}
+            <form
               onSubmit={handleSubmit}
               name="contact"
               method="POST"
@@ -176,13 +145,8 @@ export function Contact() {
               className="space-y-6"
             >
               <input type="hidden" name="form-name" value="contact" />
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                viewport={{ once: false, amount: 0.3 }}
+
+              <div
                 className="space-y-2"
               >
                 <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -198,14 +162,9 @@ export function Contact() {
                   className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
                   placeholder="Your name"
                 />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                viewport={{ once: false, amount: 0.3 }}
+              <div
                 className="space-y-2"
               >
                 <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -221,14 +180,9 @@ export function Contact() {
                   className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
                   placeholder="you@example.com"
                 />
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-                viewport={{ once: false, amount: 0.3 }}
+              <div
                 className="space-y-2"
               >
                 <label htmlFor="message" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -244,48 +198,35 @@ export function Contact() {
                   className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white dark:placeholder-gray-400"
                   placeholder="Your message"
                 />
-              </motion.div>
+              </div>
 
-              <motion.button
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                viewport={{ once: false, amount: 0.3 }}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <button
                 type="submit"
                 disabled={isSubmitting}
                 className="w-full py-3 px-4 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 dark:focus:ring-offset-gray-900 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
-              </motion.button>
+              </button>
 
               {submitStatus === 'success' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
+                <p
                   className="text-green-600 dark:text-green-400 text-center font-medium"
                 >
                   Message sent successfully! I'll get back to you soon.
-                </motion.p>
+                </p>
               )}
 
               {submitStatus === 'error' && (
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
+                <p
                   className="text-red-600 dark:text-red-400 text-center font-medium"
                 >
                   Failed to send message. Please try again or contact me directly.
-                </motion.p>
+                </p>
               )}
-            </motion.form>
+            </form>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )
-} 
+}

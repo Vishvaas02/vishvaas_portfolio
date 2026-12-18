@@ -1,4 +1,5 @@
 "use client"
+import { motion } from "framer-motion"
 import { useState } from "react"
 import { MonitorCheck, GitBranch, Cloud, Code2, Gauge, BrainCircuit } from "lucide-react"
 
@@ -26,13 +27,17 @@ export function Skills() {
       <h2>Skills</h2>
       <div className="segments" role="group" aria-label="Filter skills">
         {filters.map(option => <button key={option.name} aria-pressed={filter === option}
-          onClick={() => setFilter(option)}>{option.name}</button>)}
+          onClick={() => setFilter(option)}>
+          {filter === option && <motion.span className="selection" layoutId="skill-selection"
+            transition={{type:"spring", stiffness:460, damping:36}} />}
+          {option.name}
+        </button>)}
       </div>
     </div>
     <div className="skill-grid" aria-live="polite">{filter.items.map(i => {
       const [name, tools] = groups[i]
       const Icon = icons[i]
-      return <div key={name}><Icon size={30}/><h3>{name}</h3><p>{tools}</p></div>
+      return <motion.div layout="position" transition={{type:"spring", stiffness:350, damping:34}} key={name}><Icon size={30}/><h3>{name}</h3><p>{tools}</p></motion.div>
     })}</div>
   </div></section>
 }
