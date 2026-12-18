@@ -100,7 +100,7 @@ h1, h2, h3, h4, h5, h6 {
   --paper:white;
   --rule:#00000017;
   --glass:#ffffffc9;
-  --green:#19b75a;
+  --green:#379969;
 }
 .dark {
   --ink:#f5f5f7;
@@ -110,7 +110,7 @@ h1, h2, h3, h4, h5, h6 {
   --paper:#000;
   --rule:#ffffff25;
   --glass:#19191ed9;
-  --green:#30d776;
+  --green:#6bc998;
 }
 html { scroll-padding-top:92px }
 body { background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif }
@@ -131,11 +131,10 @@ main { background:var(--paper) }
 .bar .btn { height:31px; padding-inline:16px; font-size:14px }
 .hero { text-align:center; position:relative; isolation:isolate; overflow:hidden; padding:clamp(134px,12vw,178px) 0 110px }
 .silk { position:absolute; z-index:-1; bottom:-8%; height:110%; inset-inline:-10%; background:url(/silk.svg) center/100% 100% no-repeat; mask-image:linear-gradient(black 72%,transparent 91%); animation:drift 12s ease-in-out infinite alternate }
-.dark .silk { filter:saturate(140%) brightness(.78) }
+.dark .silk { filter:brightness(.43) }
 .intro { margin:0 auto 61px; width:96%; animation:enter .8s both }
 .hero h1 { font-size:clamp(50px,6.35vw,92px); line-height:1.06; font-weight:650; letter-spacing:-.032em }
-.specialty { display:inline-block; font-size:clamp(29px,3.35vw,50px); line-height:1.18; letter-spacing:-.025em; font-weight:600; margin-top:10px; padding:0 3px 4px; color:transparent; background:linear-gradient(110deg,#0076e8,#4945eb,#aa36b7,#0076e8) 0 0/155% 100%; background-clip:text; animation:colorShift 8s ease-in-out alternate infinite }
-.dark .specialty { filter:brightness(1.55) }
+.specialty { display:inline-block; font-size:clamp(29px,3.35vw,50px); line-height:1.18; letter-spacing:-.025em; font-weight:600; margin-top:10px; padding:0 3px 4px; color:var(--copy) }
 .intro p { margin:18px auto 28px; max-width:570px; font-size:21px; line-height:1.39; letter-spacing:-.012em; text-wrap:balance; color:var(--copy) }
 .actions { justify-content:center; gap:14px }
 .runner { width:min(630px,90%); margin:auto; background:var(--glass); border:1px solid #ffffff8f; border-radius:24px; backdrop-filter:blur(28px) saturate(140%); box-shadow:0 24px 55px -16px #1c196e48,0 3px 12px #0e1a4810; animation:enter .8s .12s backwards }
@@ -197,7 +196,6 @@ main { background:var(--paper) }
 @keyframes drift { from { transform:translate(-4%,3%) scale(1.03) } to { transform:translate(4%,-3%) scale(1.06) } }
 @keyframes enter { from { transform:translateY(18px); opacity:0 } }
 @keyframes pop { from { transform:scale(.4) } }
-@keyframes colorShift { to { background-position:100% 0 } }
 @media(max-width:880px) {
   .metrics { font-size:15px }
   .skill-grid { grid-template-columns:repeat(2,1fr) }
@@ -257,23 +255,23 @@ main { background:var(--paper) }
   --pane:rgb(255 255 255 / .32);
   --shine:rgb(255 255 255 / .85);
   --edge:rgb(255 255 255 / .52);
-  --depth:rgb(26 40 96 / .15);
-  --sky:radial-gradient(ellipse at 50% 27%,#fff 4%,transparent 59%),linear-gradient(123deg,#98d4ff,#dfedff 40%,#f6e3ff 72%,#ecaeff);
+  --depth:rgb(33 42 56 / .12);
+  --sky:radial-gradient(ellipse at 50% 27%,#fff 4%,transparent 59%),linear-gradient(123deg,#dce6ef,#f6f7f9 40%,#f4f3f5 72%,#e2e4ea);
 }
 .dark {
-  --pane:rgb(10 14 35 / .58);
+  --pane:rgb(19 21 25 / .58);
   --shine:rgb(255 255 255 / .42);
   --edge:rgb(255 255 255 / .2);
   --depth:rgb(0 0 0 / .32);
-  --sky:radial-gradient(ellipse at 50% 27%,#070812 8%,transparent 60%),linear-gradient(120deg,#18357a,#14182c 45%,#48206a);
+  --sky:radial-gradient(ellipse at 50% 27%,#0d0e11 8%,transparent 60%),linear-gradient(120deg,#222b34,#15161a 45%,#2a2b32);
 }
 .hero { background:linear-gradient(transparent 68%,var(--paper) 99%),var(--sky) }
-.silk { opacity:.86 }
+.silk { opacity:.74 }
 .bar,.runner,.actions .btn:not(.solid),.segments,.bar .expanded,#contact .max-w-xl {
   background:linear-gradient(136deg,var(--edge),transparent 34% 76%,var(--edge)),var(--pane);
   border:1px solid var(--edge);
   box-shadow:inset 0 1px 1px var(--shine), inset 1px 0 2px var(--edge), inset -1px -2px 2px var(--edge),0 8px 30px var(--depth);
-  -webkit-backdrop-filter:blur(23px) saturate(155%);
+  -webkit-backdrop-filter:blur(23px) saturate(110%);
   backdrop-filter:blur(23px) saturate(155%);
 }
 .bar { position:relative; background-color:color-mix(in srgb,var(--paper) 58%,transparent) }
@@ -282,7 +280,7 @@ main { background:var(--paper) }
   border-radius:34px;
   background-color:var(--pane);
   box-shadow:inset 0 2px 2px var(--shine),inset 2px 0 3px var(--edge),inset -2px -3px 4px var(--edge),0 26px 62px -12px var(--depth),0 4px 14px #253e8217;
-  backdrop-filter:blur(19px) saturate(135%);
+  backdrop-filter:blur(19px) saturate(110%);
 }
 .runner:before {
   content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
@@ -293,14 +291,12 @@ main { background:var(--paper) }
 .window { height:52px }
 .test-ring { color:var(--ink) }
 .test-ring circle { stroke:#ffffff6b }
-.solid { background:linear-gradient(#188cff,#0065d5); box-shadow:inset 0 2px 3px #ffffff69,0 5px 16px #0071e336 }
+.solid { background:linear-gradient(#1375d3,#0063bc); box-shadow:inset 0 2px 3px #ffffff69,0 5px 16px #00579c1c }
 .actions .btn:not(.solid) { color:var(--ink) }
 .actions .btn:hover { transform:scale(1.04) }
 .report button { box-shadow:inset 0 2px 3px #ffffff50,0 5px 14px #16236c20 }
 .metrics { padding-top:0 }
-.tinted,#contact { background:linear-gradient(145deg,#68cdff20,transparent 50%,#d397ff28),var(--wash) }
 .skill-grid>*,#projects article { background:var(--glass); border:1px solid var(--edge); box-shadow:inset 0 1px 2px var(--shine),0 6px 26px #3136760c }
-#projects article { background:linear-gradient(150deg,#79ccff20,#ae96ff19),var(--wash) }
 .bar .expanded { background-color:var(--paper) }
 #contact form :is(input,textarea) { background:var(--glass) }
 @media(max-width:720px) {
