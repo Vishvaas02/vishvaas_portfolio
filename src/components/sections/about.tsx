@@ -1,3 +1,4 @@
+import { GlassLink } from "@/components/ui/glass-link"
 import { ChevronRight, Download } from 'lucide-react'
 import { Runner } from './runner'
 
@@ -10,8 +11,8 @@ export function About() {
         <div className="specialty">Software QA Engineer/ SDET</div>
         <p>I build test automation and CI/CD pipelines at Radian Group, where I use AI to repair broken UI tests.</p>
         <div className="actions">
-          <a className="btn solid" href="#experience">View experience <ChevronRight size={17}/></a>
-          <a className="btn" href="/Vishvaas-Resume.pdf" download>Resume <Download size={16}/></a>
+          <GlassLink className="primary" href="#experience">View experience <ChevronRight size={17}/></GlassLink>
+          <GlassLink href="/Vishvaas-Resume.pdf" download>Resume <Download size={16}/></GlassLink>
         </div>
       </div>
       <Runner/>
