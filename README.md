@@ -2,9 +2,15 @@
 
 A modern, responsive portfolio website showcasing my expertise in Quality Engineering, Test Automation, and Software Development.
 
-## Live Demo
+## Production
 
-[View Live Portfolio](https://vishvaas-portfolio.netlify.app) 
+[Live portfolio](https://vishvaasportfolio.netlify.app/) · [Live Git commit](https://vishvaasportfolio.netlify.app/version.txt) · [Netlify deploy history](https://app.netlify.com/projects/vishvaasportfolio/deploys)
+
+The live site is a manual Netlify Drop upload from the `production` branch. The redesign is on `main` and `feature/qa-sdet-portfolio`. Pushing code to GitHub does not publish it.
+
+To prepare a release while keeping work in progress separate, start from a clean checkout of `production`. Commit the changes, run `npm ci` and `npm run build:production`, then verify the exported site. Upload only the `out/` folder to the existing Netlify project. Check that `/version.txt` matches `git rev-parse HEAD` and tag the published commit as `netlify/<deploy-id>`.
+
+To see past releases, run `git fetch --tags origin` and `git tag -n1 --list 'netlify/*'`. The [September 2025 upload](https://app.netlify.com/projects/vishvaasportfolio/deploys/68bcd0c9e720ec0defc20d74) predates version tracking. Its homepage and contact page matched the text and links built from `bee5425`.
 
 ## Tech Stack
 
@@ -15,7 +21,7 @@ A modern, responsive portfolio website showcasing my expertise in Quality Engine
 - **UI Components:** [Radix UI](https://www.radix-ui.com/) - Low-level UI primitives
 - **Theme:** [next-themes](https://github.com/pacocoursey/next-themes) - Dark/light mode support
 - **Language:** TypeScript for type safety
-- **Deployment:** Netlify with CI/CD
+- **Deployment:** Static export via Netlify Drop
 
 ## Features
 
@@ -103,7 +109,7 @@ I'm a **Quality Engineering & Automation Specialist** with a Master's degree in 
 
 ## Featured Projects
 
-1. **Multi-Agent LLM for Reducing Unsheltered Homelessness** - ACMLC 2025
+1. [**Multi-Agent LLM for Reducing Unsheltered Homelessness**](https://dl.acm.org/doi/10.1145/3772673.3772682) - ACMLC 2025
 2. **Restaurant Recommender Android App** - Location-based recommendations
 3. **AI-Powered Content Generation Platform** - Automated social media content
 4. **Streamlining Splitwise UI/UX Transformation** - User experience redesign

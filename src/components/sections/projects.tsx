@@ -4,7 +4,7 @@ import Link from 'next/link'
 
 const projects = [
   {
-    title: 'Multi-Agent LLM for Reducing Unsheltered Homelessness — Accepted at ACMLC 2025. ',
+    title: 'Multi-Agent LLM for Reducing Unsheltered Homelessness (ACMLC 2025)',
     period: 'Aug 2024 - May 2025',
     description: 'Built a predictive and preventive system using XGBoost, Neo4j knowledge graphs, and LangGraph multi-agent orchestration, achieving 95% accuracy and designing real-time service coordination agents (housing, medical, food, employment) to equitably match vulnerable populations with resources.',
     techStack: [
@@ -13,7 +13,8 @@ const projects = [
       'LangChain', 'LangGraph', 'OpenAI API',
       'FastAPI', 'React', 'Tailwind CSS'
     ],
-    link: 'Coming soon'
+    link: 'https://dl.acm.org/doi/10.1145/3772673.3772682',
+    linkLabel: 'Read the ACM paper'
   },
   {
     title: 'Restaurant Recommender Android App',
@@ -55,7 +56,7 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: false, amount: 'some' }}
           className="space-y-12"
         >
           <h2 className="text-4xl font-semibold text-center text-gray-900 dark:text-white tracking-tight">
@@ -101,7 +102,7 @@ export function Projects() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:underline"
                   >
-                    Learn more
+                    {project.linkLabel ?? 'Learn more'}
                     <svg
                       className="w-4 h-4 ml-1"
                       fill="none"
@@ -125,4 +126,4 @@ export function Projects() {
       </div>
     </section>
   )
-} 
+}

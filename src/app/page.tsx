@@ -8,6 +8,7 @@ import { Experience } from '@/components/sections/experience'
 import { Projects } from '@/components/sections/projects'
 import { Contact } from '@/components/sections/contact'
 import { motion } from 'framer-motion'
+import { Download } from 'lucide-react'
 
 export default function Home() {
   return (
@@ -45,6 +46,14 @@ export default function Home() {
             >
               Crafting robust test automation solutions and enhancing software quality through innovative approaches in AI-driven testing and user experience optimization.
             </motion.p>
+            <a
+              href="/Vishvaas-Resume.pdf"
+              download
+              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-500"
+            >
+              <Download size={18} aria-hidden="true" />
+              Download résumé
+            </a>
           </motion.div>
         </section>
         <About />
@@ -55,4 +64,4 @@ export default function Home() {
       </div>
     </>
   )
-} 
+}
