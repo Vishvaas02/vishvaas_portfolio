@@ -3,24 +3,52 @@ import { motion } from 'framer-motion'
 
 const skillCategories = [
   {
-    title: 'Programming Languages',
-    skills: ['Python', 'JavaScript', 'Java', 'C', 'C++']
+    title: 'Test Automation',
+    skills: [
+      'Playwright', 'Selenium WebDriver', 'pytest', 'Appium', 'WebdriverIO',
+      'Cucumber', 'UFT', 'Page Object Model (POM)'
+    ]
   },
   {
-    title: 'Testing Tools & Frameworks',
-    skills: ['Selenium', 'Playwright', 'Appium', 'Postman', 'UFT', 'Cucumber', 'Pytest', 'Android Studio', 'WebDriverIO', 'qTest', 'Jira', 'Confluence', 'Azure Board']
+    title: 'Languages & Web',
+    skills: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C#', 'Java', 'C', 'HTML', 'CSS']
   },
   {
-    title: 'Testing Methodologies',
-    skills: ['Automation', 'Functional', 'System Integration', 'API', 'User Acceptance', 'Performance', 'Load', 'Accessibility','Test-Driven Development (TDD)', 'Behavior-Driven Development (BDD)']
+    title: 'Testing Methods',
+    fullWidth: true,
+    skills: [
+      'Functional', 'Regression', 'Smoke', 'System integration', 'End-to-end',
+      'Exploratory', 'Cross-browser', 'Mobile', 'REST API (Postman)',
+      'Performance & load (JMeter, k6)', 'Accessibility (NVDA, WCAG)'
+    ]
   },
   {
-    title: 'CI/CD & DevOps',
-    skills: ['Jenkins', 'GitHub CI/CD', 'Docker', 'Azure DevOps', 'Git']
+    title: 'CI/CD & Cloud',
+    skills: [
+      'Git', 'GitHub Actions', 'Jenkins', 'GitLab CI/CD', 'Docker',
+      'AWS Glue', 'Amazon S3', 'AWS Lambda', 'CloudWatch'
+    ]
   },
   {
-    title: 'Frontend & Design',
-    skills: ['React', 'Node.js', 'Tailwind CSS', 'Bootstrap', 'Material UI', 'Figma']
+    title: 'AI-Assisted Testing',
+    skills: [
+      'Self-healing UI locators', 'Ollama', 'Cloud LLM APIs',
+      'Qwen2.5-Coder', 'LoRA', 'LangGraph'
+    ]
+  },
+  {
+    title: 'Test & Defect Management',
+    skills: [
+      'Azure DevOps', 'Jira', 'Linear', 'qTest', 'Confluence',
+      'Defect triage', 'Root cause analysis'
+    ]
+  },
+  {
+    title: 'Data & Databases',
+    skills: [
+      'PostgreSQL', 'MySQL', 'MongoDB', 'Amazon RDS', 'Neo4j',
+      'pandas', 'Tableau', 'Data validation'
+    ]
   }
 ]
 
@@ -33,7 +61,7 @@ export function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: false, amount: 'some' }}
           className="space-y-12"
         >
           <h2 className="text-4xl font-semibold text-center text-gray-900 dark:text-white tracking-tight">
@@ -49,7 +77,7 @@ export function Skills() {
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: false, amount: 0.3 }}
-                className="space-y-4"
+                className={category.fullWidth ? 'space-y-4 lg:col-span-2' : 'space-y-4'}
               >
                 <h3 className="text-xl font-semibold text-gray-900 dark:text-white tracking-tight">
                   {category.title}
@@ -76,4 +104,4 @@ export function Skills() {
       </div>
     </section>
   )
-} 
+}

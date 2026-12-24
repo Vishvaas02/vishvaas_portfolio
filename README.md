@@ -103,11 +103,13 @@ src/
 
 I'm a **Quality Engineering & Automation Specialist** with a Master's degree in Engineering from San Jose State University. My expertise spans:
 
-- **Test Automation** - Selenium, Playwright, Appium, PyTest
-- **CI/CD & DevOps** - Jenkins, GitHub Actions, Docker, Azure DevOps
-- **Programming** - Python, JavaScript, Java, C/C++
-- **Frontend Development** - React, Next.js, Tailwind CSS
-- **AI & Machine Learning** - OpenAI API, LangChain, XGBoost
+- **Test Automation** - Playwright, Selenium WebDriver, pytest, Appium, WebdriverIO, Cucumber, UFT and the Page Object Model
+- **Languages & Web** - Python, TypeScript, JavaScript, SQL, C#, Java, C, HTML and CSS
+- **Testing Methods** - Functional, regression, smoke, system integration, end-to-end, exploratory, cross-browser and mobile testing, REST APIs (Postman), performance and load (JMeter, k6), accessibility (NVDA, WCAG)
+- **CI/CD & Cloud** - Git, GitHub Actions, Jenkins, GitLab CI/CD, Docker, AWS Glue, Amazon S3, AWS Lambda and CloudWatch
+- **AI-Assisted Testing** - Self-healing UI locators, Ollama, cloud LLM APIs, Qwen2.5-Coder, LoRA and LangGraph
+- **Test & Defect Management** - Azure DevOps, Jira, Linear, qTest, Confluence, defect triage and root cause analysis
+- **Data & Databases** - PostgreSQL, MySQL, MongoDB, Amazon RDS, Neo4j, pandas, Tableau and data validation
 
 ## Professional Experience
 
