@@ -81,7 +81,7 @@ export function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -20 }}
           transition={{ duration: 0.8 }}
-          viewport={{ once: false, amount: 0.3 }}
+          viewport={{ once: false, amount: 'some' }}
           className="space-y-12"
         >
           <motion.h2
