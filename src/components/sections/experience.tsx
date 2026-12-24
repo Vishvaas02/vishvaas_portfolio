@@ -5,70 +5,44 @@ import { motion } from 'framer-motion'
 
 const professionalExperiences = [
   {
-    title: 'SDET',
+    title: 'Software Development Engineer in Test (SDET)',
     company: 'Radian Group',
-    location: 'Franklin, TN, USA',
+    location: 'Franklin, TN',
     period: 'Jun 2025 - Present',
     description: [
-      'Architect and maintain a Selenium-Python automation framework (POM) to strengthen test coverage and reusability.',
-      'Implement and optimize CI/CD pipelines with GitHub Actions, reducing release validation time by 40%.',
-      'Direct and mentor the QA team, enforcing automation standards and ensuring alignment with project objectives.',
-      'Oversee and resolve Azure DevOps (ADO) defects, accelerating turnaround on critical issues.',
-      'Automate and streamline data extraction and validation workflows with Python, cutting manual effort by 60%.'
+      'Built a reusable Selenium framework in Python using the Page Object Model. Wrote end-to-end tests in Playwright and TypeScript for pricing approvals, exports and CRM workflows.',
+      'Built self-healing UI tests with Ollama and cloud LLM APIs to repair broken locators, cutting maintenance by 20%. Fine-tuned Qwen2.5-Coder with LoRA to prototype an assistant that suggests replacement selectors.',
+      'Optimized GitHub Actions pipelines for smoke and regression testing, reducing release validation time by 40%. Recreated CI environments in Docker and validated test suites in Jenkins.',
+      'Tested web applications and REST APIs manually and with automation. Covered role-based access, concurrent updates and failed requests in functional, integration, exploratory and negative tests.',
+      'Built a Deal Portal reporting pipeline with AWS Glue and Amazon S3, including reconciliation, rollback and failure recovery. Blocked delivery when expected deals were missing, even if every exported row passed validation.',
+      'Automated data extraction and validation in Python, reducing manual effort by 60%. Used SQL to reconcile backend records with dashboard totals and CSV exports. A sample of 2026 validation reports covered 270,000+ input rows.',
+      'Managed defect triage and resolution in Azure DevOps and Linear. Worked with developers to identify the causes of production issues and assess release risks.'
     ]
   },
   {
     title: 'Quality Engineering Intern',
     company: 'Affinity Solutions',
-    location: 'San Jose, CA, USA',
+    location: 'San Jose, CA',
     period: 'Jun 2024 - Aug 2024',
     description: [
-      'Engineered a modular PyTest-Selenium test automation framework, enhancing scalability and boosting test coverage by 35%.',
-      'Integrated Python test suites into Jenkins CI/CD pipelines, automating regression testing and accelerating deployments by 40%.',
-      'Leveraged data-driven testing approaches with Pandas and NumPy for API testing, achieving 95% test automation coverage and 100% consistency across desktop and mobile platforms.',
-      'Identified recurring defects and drove resolution efforts by leveraging Jira for tracking and Confluence for documenting standardized test case analysis workflows.',
-      'Collaborated with cross-functional teams to define test strategies, develop test plans, and automate test cases, ensuring clear requirements, expanded coverage, and faster defect resolution.'
+      'Expanded automated test coverage by 35% with a modular Python framework using pytest and Selenium. Integrated regression suites into Jenkins to test new builds.',
+      'Automated cross-browser tests for web applications with Selenium and mobile app tests with Appium.',
+      'Worked with cross-functional teams to prioritize regression scenarios and tracked recurring defects in Jira and Confluence, helping reduce repeat defects by 20%.'
     ]
   },
   {
     title: 'Software QA Engineer',
     company: 'Cognizant',
-    location: 'Bengaluru, India',
+    location: 'Bangalore, India',
     period: 'Mar 2021 - Aug 2023',
     description: [
-      'Developed and implemented a scalable Selenium C# automation suite, integrating with GitLab CI/CD to automate regression testing and reduce manual effort by 55%.',
-      'Optimized API testing with Postman and JavaScript, validating endpoints, automating request chaining, and strengthening security protocols.',
-      'Orchestrated Humana\'s Clinical Code Repository (CCR) project from inception, implementing Playwright with JavaScript for end-to-end testing, optimizing UI functionality, and elevating web application performance',
-      'Spearheaded Humana\'s Natural Language Processing (NLP) project as the sole SIT resource, leading design review, risk assessment, and test strategy development.',
-      'Implemented test management solutions for CVS Caremark using EZtest, EZquery, SFDC, and Restium, minimizing defect leakage.'
+      'Served as the sole system integration testing (SIT) lead for a healthcare NLP project. Led design reviews and risk assessments that helped reduce post-release defects by 30%.',
+      'Built a C# and Selenium regression suite and integrated it into GitLab CI/CD, reducing manual testing effort by 55%.',
+      'Scripted end-to-end API tests in Postman with JavaScript to chain requests across endpoints and validate responses.',
+      'Automated clinical coding workflows with Playwright and managed regression testing for pharmacy benefit applications using RxClaim, Salesforce, qTest and UFT.',
+      'Ran JMeter load tests to measure response times and identify performance bottlenecks under heavy traffic.',
+      'Tested web applications with the NVDA screen reader and documented accessibility issues against WCAG criteria.'
     ]
-  },
-  {
-    title: 'Software Engineer Intern',
-    company: 'Computer Paradise',
-    location: 'Mysore, India',
-    period: 'May 2020 - Aug 2020',
-    description: [
-      'Developed and built test scenarios and test cases for B2C and B2B retail platforms, validating core functionalities.',
-      'Collaborated in pair programming to refactor UI components, ensuring seamless cross-browser compatibility and improved site performance.',
-      'Rebalanced and debugged React components, ensuring seamless cross-browser compatibility and improved site performance.'
-    ]
-  }
-]
-
-const campusInvolvement = [
-  {
-    title: "Food Service Worker",
-    company: "Dining Commons, San Jose State University",
-    location: "San Jose, CA",
-    period: "February 2024 - Present",
-    description: [
-      "Provide excellent customer service to diverse student population.",
-      "Maintain high standards of food safety and cleanliness.",
-      "Collaborate effectively with team members during peak service hours.",
-      "Successfully balance work responsibilities with academic commitments."
-    ],
-    skills: ["Team Collaboration", "Time Management", "Customer Service", "Communication"]
   }
 ]
 
@@ -103,7 +77,7 @@ export function Experience() {
                 whileInView={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: false, amount: 0.3 }}
+                viewport={{ once: false, amount: 'some' }}
                 className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
@@ -137,66 +111,8 @@ export function Experience() {
               </motion.div>
             ))}
           </div>
-
-          <div className="pt-12">
-            <h2 className="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">
-              Campus Involvement
-            </h2>
-            <div className="space-y-8">
-              {campusInvolvement.map((experience, index) => (
-                <motion.div
-                  key={`${experience.company}-${experience.period}`}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -20 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  viewport={{ once: false, amount: 0.3 }}
-                  className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6"
-                >
-                  <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-                    <div>
-                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
-                        {experience.title}
-                      </h3>
-                      <p className="text-blue-600 dark:text-blue-400">{experience.company}</p>
-                    </div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400 mt-2 md:mt-0">
-                      <span>{experience.location}</span>
-                      <span className="mx-2">•</span>
-                      <span>{experience.period}</span>
-                    </div>
-                  </div>
-                  <ul className="list-disc list-outside ml-4 space-y-1.5 text-gray-600 dark:text-gray-300">
-                    {experience.description.map((item, i) => (
-                      <motion.li
-                        key={i}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.5, delay: 0.1 * i }}
-                        viewport={{ once: false, amount: 0.3 }}
-                        className="text-sm pl-1"
-                      >
-                        {item}
-                      </motion.li>
-                    ))}
-                  </ul>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {experience.skills.map((skill, i) => (
-                      <span
-                        key={i}
-                        className="px-3 py-1 text-sm bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 rounded-full"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
         </motion.div>
       </div>
     </section>
   )
-} 
+}

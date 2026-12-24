@@ -10,7 +10,15 @@ Netlify builds the live site from [`prod`](https://github.com/Vishvaas02/vishvaa
 
 For a production update, start from a clean working tree and run `git switch prod` followed by `git pull --ff-only origin prod`. Edit and commit only the changes ready for release. Run `npm ci` and `npm run build:production`, then `git push origin prod`. To verify the release, compare the live Git commit above with `git rev-parse prod`.
 
-The [last manual deployment](https://app.netlify.com/projects/vishvaasportfolio/deploys/6b2c815547a24369e038bedd) is tagged `netlify/6b2c815547a24369e038bedd` at `622c3ec`. The [September 2025 upload](https://app.netlify.com/projects/vishvaasportfolio/deploys/68bcd0c9e720ec0defc20d74) predates version tracking. Its homepage and contact page matched the text and links built from `bee5425`.
+### Deployment history
+
+| Milestone | Git revision | Netlify |
+| --- | --- | --- |
+| First build from GitHub | [`1e52ca6`](https://github.com/Vishvaas02/vishvaas_portfolio/commit/1e52ca696355eb245618af0b5cfaa2095081a5be) | [Build log](https://app.netlify.com/projects/vishvaasportfolio/deploys/6b2c839aa3c2e5126cf7de7d) |
+| Last manual upload | [`622c3ec`](https://github.com/Vishvaas02/vishvaas_portfolio/tree/netlify/6b2c815547a24369e038bedd) | [Manual deployment](https://app.netlify.com/projects/vishvaasportfolio/deploys/6b2c815547a24369e038bedd) |
+| September 2025 upload | Homepage and contact page matched `bee5425`. The original upload did not record a commit. | [Original deployment](https://app.netlify.com/projects/vishvaasportfolio/deploys/68bcd0c9e720ec0defc20d74) |
+
+For newer releases, open the [Netlify deploy history](https://app.netlify.com/projects/vishvaasportfolio/deploys) and select the published production deploy to see its Git commit, build log and permanent preview link.
 
 ## Tech Stack
 
@@ -60,7 +68,7 @@ src/
 
 ### Prerequisites
 
-- Node.js 18+ 
+- Node.js 22 to match Netlify
 - npm or yarn
 
 ### Installation
@@ -88,7 +96,7 @@ src/
 
 - `npm run dev` - Start development server
 - `npm run build` - Build for production
-- `npm run start` - Start production server
+- `npm run build:production` - Export the site to `out/` and write the Git revision to `out/version.txt`
 - `npm run lint` - Run ESLint
 
 ## About Me
@@ -103,7 +111,7 @@ I'm a **Quality Engineering & Automation Specialist** with a Master's degree in 
 
 ## Professional Experience
 
-- **SDET** at Radian Group (Jun 2025 - Present)
+- **Software Development Engineer in Test (SDET)** at Radian Group (Jun 2025 - Present)
 - **Quality Engineering Intern** at Affinity Solutions (Jun 2024 - Aug 2024)
 - **Software QA Engineer** at Cognizant (Mar 2021 - Aug 2023)
 
