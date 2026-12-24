@@ -6,11 +6,11 @@ A modern, responsive portfolio website showcasing my expertise in Quality Engine
 
 [Live portfolio](https://vishvaasportfolio.netlify.app/) · [Live Git commit](https://vishvaasportfolio.netlify.app/version.txt) · [Netlify deploy history](https://app.netlify.com/projects/vishvaasportfolio/deploys)
 
-The live site is a manual Netlify Drop upload from the `production` branch. The redesign is on `main` and `feature/qa-sdet-portfolio`. Pushing code to GitHub does not publish it.
+Netlify builds the live site from [`prod`](https://github.com/Vishvaas02/vishvaas_portfolio/tree/prod). Each push to `prod` runs `npm run build:production` and publishes the static `out/` directory on success. Keep the unfinished redesign on `main` and `feature/qa-sdet-portfolio`.
 
-To prepare a release while keeping work in progress separate, start from a clean checkout of `production`. Commit the changes, run `npm ci` and `npm run build:production`, then verify the exported site. Upload only the `out/` folder to the existing Netlify project. Check that `/version.txt` matches `git rev-parse HEAD` and tag the published commit as `netlify/<deploy-id>`.
+For a production update, start from a clean working tree and run `git switch prod` followed by `git pull --ff-only origin prod`. Edit and commit only the changes ready for release. Run `npm ci` and `npm run build:production`, then `git push origin prod`. To verify the release, compare the live Git commit above with `git rev-parse prod`.
 
-To see past releases, run `git fetch --tags origin` and `git tag -n1 --list 'netlify/*'`. The [September 2025 upload](https://app.netlify.com/projects/vishvaasportfolio/deploys/68bcd0c9e720ec0defc20d74) predates version tracking. Its homepage and contact page matched the text and links built from `bee5425`.
+The [last manual deployment](https://app.netlify.com/projects/vishvaasportfolio/deploys/6b2c815547a24369e038bedd) is tagged `netlify/6b2c815547a24369e038bedd` at `622c3ec`. The [September 2025 upload](https://app.netlify.com/projects/vishvaasportfolio/deploys/68bcd0c9e720ec0defc20d74) predates version tracking. Its homepage and contact page matched the text and links built from `bee5425`.
 
 ## Tech Stack
 
@@ -21,7 +21,7 @@ To see past releases, run `git fetch --tags origin` and `git tag -n1 --list 'net
 - **UI Components:** [Radix UI](https://www.radix-ui.com/) - Low-level UI primitives
 - **Theme:** [next-themes](https://github.com/pacocoursey/next-themes) - Dark/light mode support
 - **Language:** TypeScript for type safety
-- **Deployment:** Static export via Netlify Drop
+- **Deployment:** Netlify continuous deployment from `prod`
 
 ## Features
 
